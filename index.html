@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Client Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>CRM Dashboard</h2>
+    <ul>
+        <li onclick="showSection('dashboard')">Dashboard</li>
+        <li onclick="showSection('clients')">Clients</li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main>
+      <!-- Dashboard Section -->
+    <div id="dashboardSection">
+       <h1>Dashboard</h1>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="card">Total: <span id="total">0</span></div>
+      <div class="card">Active: <span id="active">0</span></div>
+      <div class="card">Inactive: <span id="inactive">0</span></div>
+      <div class="card">Leads: <span id="lead">0</span></div>
+    </div>
+    </div>
+
+     <!-- Clients Section -->
+    <div id="clientSection" style="display:none;">
+       <h1>Client Management</h1>
+ 
+    <div class="form">
+      <input type="text" id="name" placeholder="Client Name">
+      <input type="email" id="email" placeholder="Email">
+      <select id="status">
+        <option>Active</option>
+        <option>Inactive</option>
+        <option>Lead</option>
+      </select>
+      <button onclick="addClient()">Add Client</button>
+    </div>
+
+    <input type="text" id="search" placeholder="Search..." onkeyup="searchClient()">
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="clientList"></tbody>
+    </table>
+    </div>
+ 
+  </main>
+
+
+<script src="script.js"></script>
+</body>
+</html>
